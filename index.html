@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Okul Bahçesi Ağaç Envanteri &amp; Tür Teşhis Rehberi</title>
+  <meta name="description" content="Saha fotoğrafları ile ağaç tür teşhisleri, güven düzeyleri ve yakın çekim saha rehberi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">🌿</span>
+        <span class="brand-text">
+          <strong>Ağaç Envanteri</strong>
+          <small>Saha Teşhis &amp; Gözlem Notları</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menüyü aç veya kapat">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Ana gezinme">
+        <a href="#teshisler">Teşhisler</a>
+        <a href="#tur-listesi">Tür Listesi</a>
+        <a href="#galeri">9 Fotoğraf</a>
+        <a href="#saha-rehberi">Yakın Çekim Rehberi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Saha Botanik Gözlemi • 9 Fotoğraf</span>
+          <h1>Bahçe Ağaçları Tür Teşhis &amp; Gözlem Atlası</h1>
+          <p class="hero-lead">
+            Fotoğraflar tek tek incelendi; görüntülerde <strong>en az 3 ana tür</strong> öne çıkarken,
+            klasördeki 9 fotoğrafın tamamı ön gözlem notları ve yakın çekim ihtiyaçlarıyla birlikte tek yerde toplandı.
+          </p>
+
+          <div class="hero-stats" aria-label="Özet istatistikler">
+            <div class="stat-pill">
+              <span class="stat-value">9</span>
+              <span class="stat-label">Saha Fotoğrafı</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-value">3+</span>
+              <span class="stat-label">Öncelikli Tür</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-value">1</span>
+              <span class="stat-label">Güçlü Teşhis</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#teshisler" class="btn btn-primary">Teşhisleri İncele</a>
+            <a href="#saha-rehberi" class="btn btn-secondary">Yakın Çekim Kontrol Listesi</a>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <figure class="hero-card main-photo" data-open-id="zeytin">
+            <img src="images/agac9.jpeg" alt="Zeytin ağacı (Olea europaea) ve siyahlaşmış zeytin meyveleri" loading="eager" />
+            <figcaption>
+              <span class="badge badge-high">Yüksek Güven</span>
+              <strong>Zeytin (Olea europaea)</strong>
+              <small>Dallarda siyahlaşmış zeytin meyveleri</small>
+            </figcaption>
+          </figure>
+          <div class="hero-mini-stack">
+            <figure class="hero-card mini-photo" data-open-id="erguvan">
+              <img src="images/agac2.jpeg" alt="Erguvan olma ihtimali olan sarı yapraklı ağaç" loading="eager" />
+              <figcaption>
+                <span class="badge badge-mid">Orta-Düşük</span>
+                <strong>Erguvan (Tahmini)</strong>
+              </figcaption>
+            </figure>
+            <figure class="hero-card mini-photo" data-open-id="citlenbik">
+              <img src="images/agac6.jpeg" alt="Muhtemel çitlenbik ağacı geniş taç yapısı" loading="eager" />
+              <figcaption>
+                <span class="badge badge-low">Düşük-Orta</span>
+                <strong>Çitlenbik (Tahmini)</strong>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Diagnoses + Filterable Inventory -->
+    <section class="section" id="teshisler">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Fotoğraf Analizi</span>
+            <h2>Tür Teşhisleri ve Gözlem Kartları</h2>
+            <p class="section-desc">
+              Kartlara dokunarak fotoğrafı büyütebilir, yaprak/gövde gözlemlerini ve kesin teşhis için gereken yakın çekim detaylarını görebilirsin.
+            </p>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-bar" role="region" aria-label="Arama ve filtreleme">
+          <div class="filter-pills" id="filterPills">
+            <button type="button" class="pill active" data-filter="all">Tümü (7 Kayıt)</button>
+            <button type="button" class="pill" data-filter="primary">Ana 3 Teşhis</button>
+            <button type="button" class="pill" data-filter="high">Güçlü Teşhis</button>
+            <button type="button" class="pill" data-filter="estimated">Tahmini</button>
+            <button type="button" class="pill" data-filter="extra">Klasördeki Diğer Türler</button>
+          </div>
+
+          <label class="search-box" aria-label="Tür veya özellik ara">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="searchInput" placeholder="Tür adı, Latince ad veya özellik ara..." />
+          </label>
+        </div>
+
+        <div class="cards-grid" id="cardsGrid"></div>
+        <p class="empty-state" id="emptyState" hidden>Arama kriterine uyan ağaç kaydı bulunamadı.</p>
+
+        <!-- Special Field Note -->
+        <aside class="callout-box" aria-label="Önemli saha notu">
+          <div class="callout-icon" aria-hidden="true">🪵</div>
+          <div class="callout-body">
+            <h3>Bir Ayrıntı Daha: Zeytinin Yanındaki Kalın Gövdeli Ağaç</h3>
+            <p>
+              Zeytin fotoğrafında (<code>agac9.jpeg</code>) sağ tarafta zeytin ağacının hemen yanında görünen
+              <strong>kalın gövdeli ağaç</strong>, ayrı bir ağaç türü olarak değerlendirilmektedir. Mevcut açıdan
+              taç ve yaprak yapısı tam seçilemediği için türü henüz belirlenememiştir; gövde kabuğu ve yapraklarının
+              ayrıca fotoğraflanması önerilir.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Current Species Table -->
+    <section class="section section-alt" id="tur-listesi">
+      <div class="container">
+        <div class="section-head table-head">
+          <div>
+            <span class="eyebrow">Özet Tablo</span>
+            <h2>Şu Anki Tür Listesi</h2>
+            <p class="section-desc">
+              Başlangıç değerlendirmesindeki 3 ana tür ve dilersen klasördeki diğer gözlemlerin özet durumu.
+            </p>
+          </div>
+
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggleAllTable" />
+            <span>Diğer 4 saha gözlemini de tabloda göster</span>
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table class="species-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Ağaç</th>
+                <th>Bilimsel Ad (Ön)</th>
+                <th>Teşhis Durumu</th>
+                <th>Güven Düzeyi</th>
+                <th>Fotoğraf</th>
+              </tr>
+            </thead>
+            <tbody id="speciesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 9 Photos Gallery -->
+    <section class="section" id="galeri">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Ham Arşiv • 9 Dosya</span>
+            <h2>Klasördeki Tüm Saha Fotoğrafları</h2>
+            <p class="section-desc">
+              <code>agac1.jpeg</code> – <code>agac9.jpeg</code> arası tüm görüntüler. Detaylı inceleme için herhangi birine dokun.
+            </p>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Next Photo Checklist -->
+    <section class="section section-alt" id="saha-rehberi">
+      <div class="container">
+        <div class="checklist-layout">
+          <div class="checklist-intro">
+            <span class="eyebrow">Sonraki Adım</span>
+            <h2>Kesin Teşhis İçin Yakın Çekim Rehberi</h2>
+            <p>
+              Yanlış tür söyleme riskini azaltmak için özellikle ikinci ve üçüncü ağaçların (ve zeytinin yanındaki kalın
+              gövdeli ağacın) yapraklarını yakından fotoğraflamak gerekiyor.
+            </p>
+            <div class="tip-cards">
+              <div class="tip-card">
+                <strong>1. Yaprağın Üst Yüzeyi</strong>
+                <span>Yaprak şeklini, kenar dişlerini ve damar yapısını net gösterecek yakın çekim.</span>
+              </div>
+              <div class="tip-card">
+                <strong>2. Yaprağın Alt Yüzeyi</strong>
+                <span>Tüylülük, renk tonu ve damar çıkıntıları (özellikle çitlenbik ve erguvan ayrımı için) çok belirleyicidir.</span>
+              </div>
+              <div class="tip-card">
+                <strong>3. Gövde Kabuğu &amp; Meyve/Tohum</strong>
+                <span>Varsa kapsül/bakla (erguvan), küçük yuvarlak meyve (çitlenbik) veya kozalak detayı.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="checklist-panel">
+            <div class="checklist-header">
+              <div>
+                <h3>Saha Fotoğraflama Kontrol Listesi</h3>
+                <small id="checklistProgress">0 / 5 tamamlandı</small>
+              </div>
+              <button type="button" class="btn-text" id="resetChecklist">Sıfırla</button>
+            </div>
+            <div class="progress-bar" aria-hidden="true">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <ul class="checklist-items" id="checklistItems"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Ağaç Envanteri &amp; Saha Atlası</strong> — Mobil uyumlu botanik gözlem sayfası</p>
+      <p class="footer-note">Tahmini teşhisler yakın çekim yaprak fotoğrafları eklendikçe kesinleştirilebilir.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox / Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Pencereyi kapat">✕</button>
+      <div class="modal-body">
+        <div class="modal-media">
+          <img id="modalImage" src="" alt="" />
+          <div class="modal-thumbs" id="modalThumbs"></div>
+          <div class="modal-nav">
+            <button type="button" class="nav-arrow" id="modalPrev" aria-label="Önceki ağaç">← Önceki</button>
+            <button type="button" class="nav-arrow" id="modalNext" aria-label="Sonraki ağaç">Sonraki →</button>
+          </div>
+        </div>
+        <div class="modal-info">
+          <div class="modal-badges" id="modalBadges"></div>
+          <h2 id="modalTitle"></h2>
+          <p class="modal-latin" id="modalLatin"></p>
+          <p class="modal-summary" id="modalSummary"></p>
+
+          <div class="modal-block">
+            <h4>Gözlemlenen Özellikler</h4>
+            <ul id="modalFeatures"></ul>
+          </div>
+
+          <div class="modal-block modal-needed" id="modalNeededWrap">
+            <h4>Kesin Teşhis İçin Öneri</h4>
+            <p id="modalNeeded"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
